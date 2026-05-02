@@ -1,0 +1,53 @@
+table 'ods DimCustomer'
+	lineageTag: a218072c-bbb4-48e7-922a-f1bab6eecfda
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 49707aec-e20a-4ca2-95ce-46a49ef55d3b
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: b04913e9-ceac-4463-9a4f-406c4b2a7d41
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: a776bd25-48c3-4959-9887-513ce5e32e66
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 25b18366-e42f-4e3c-8192-e214248e136f
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: 4fdc8da4-7a2c-4928-8f4f-b5ea72485bd4
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ods DimCustomer' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    ods_DimCustomer = Źródło{[Schema="ods",Item="DimCustomer"]}[Data]
+				in
+				    ods_DimCustomer
+

@@ -1,0 +1,61 @@
+table 'ods ShipmentDelays'
+	lineageTag: 0684d0e1-20d4-48c7-a317-6ccac85904de
+
+	column DelayID
+		dataType: int64
+		formatString: 0
+		lineageTag: a08da122-4dc0-4afa-b1af-c8458a6119ac
+		summarizeBy: count
+		sourceColumn: DelayID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: aacafca3-d0e9-4d41-a38e-003e0788c863
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayReason
+		dataType: string
+		lineageTag: d107f651-6104-4467-a19b-98a66ea08c66
+		summarizeBy: none
+		sourceColumn: DelayReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewDeadlineDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 462cff27-8f7b-4b94-882c-eb7e4f731bac
+		summarizeBy: none
+		sourceColumn: NewDeadlineDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 07510030-96c7-4921-aaff-253d14cbe880
+		summarizeBy: none
+		sourceColumn: ReportedAt
+
+		variation Odmiana
+			isDefault
+			relationship: a8c1c0c2-425c-4eac-a0cb-100908963b65
+			defaultHierarchy: LocalDateTable_2ed8ad2a-3a77-4880-b06a-660185a88eb8.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ods ShipmentDelays' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    ods_ShipmentDelays = Źródło{[Schema="ods",Item="ShipmentDelays"]}[Data]
+				in
+				    ods_ShipmentDelays
+

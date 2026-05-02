@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "3b6c837955827a69f3a9",
+  "position": {
+    "x": 1166.2006079027356,
+    "y": 654.58966565349544,
+    "z": 7000,
+    "height": 65.167173252279639,
+    "width": 113.79939209726444,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "image": [
+        {
+          "properties": {
+            "sourceType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'imageUrl'"
+                }
+              }
+            },
+            "sourceUrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "'https://yt3.googleusercontent.com/oN4TVUvQE2kE-L1qyz5JDknggoTNk76ON3JsibrSlJ5lMLad2jyMI0NF-EDpg9KNHPr_VBgv=s160-c-k-c0x00ffffff-no-rj'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

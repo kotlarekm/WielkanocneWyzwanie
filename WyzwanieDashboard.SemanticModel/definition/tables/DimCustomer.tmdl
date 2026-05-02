@@ -1,0 +1,65 @@
+table DimCustomer
+	lineageTag: 86c5dd9b-6272-4cf3-b8c4-b91ce8a0d235
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f343b2e7-a5b3-4d7e-9944-57457f9a50c2
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: b0b00603-470b-46de-b195-8f928645e78b
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: c12aa6b9-bef8-4eca-9abf-c54073bbb6b6
+		summarizeBy: none
+		sourceColumn: City
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 996417a1-5271-47fc-bdcb-1021fe044b87
+		summarizeBy: none
+		sourceColumn: Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: 85cba16f-b9fc-47cf-be60-fe26ac335267
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    dbo_DimCustomer = Źródło{[Schema="dbo",Item="DimCustomer"]}[Data]
+				in
+				    dbo_DimCustomer
+
+	changedProperty = IsHidden
+

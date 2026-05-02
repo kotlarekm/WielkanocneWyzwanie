@@ -1,0 +1,82 @@
+table DimProduct
+	lineageTag: 2f666ab0-91ae-4947-9858-bf61a475621f
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ec9117e5-2098-4e3b-9e4e-c075a816bb8f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 8b76ac07-7b1a-4190-a91e-38c602ae891c
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 42161ec8-c117-408e-aa82-11fdb3789b94
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategory
+		dataType: string
+		lineageTag: 0388b413-b474-4c86-abf2-64a2c976550f
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: a1e86bf9-2588-445d-b20b-59577894803b
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: 5be67988-e090-4492-9931-d0e3a86ab98b
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 166cb869-fd88-483f-9667-4e74d20dd4b3
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: 5609f008-ab86-426c-8e00-e406756fc1cf
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    dbo_DimProduct = Źródło{[Schema="dbo",Item="DimProduct"]}[Data]
+				in
+				    dbo_DimProduct
+

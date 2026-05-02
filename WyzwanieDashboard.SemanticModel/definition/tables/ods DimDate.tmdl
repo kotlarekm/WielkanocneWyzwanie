@@ -1,0 +1,142 @@
+table 'ods DimDate'
+	lineageTag: 08aa252c-f96a-4fde-b5a3-e165be41030b
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3805223a-beb6-4a9c-977b-8f044dbff979
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f3c1552-16cb-4bed-873c-b72a4c4f77d7
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		variation Odmiana
+			isDefault
+			relationship: 4785eb91-22dc-4aa3-bfb2-0fff11831cfe
+			defaultHierarchy: LocalDateTable_761fa6d7-c496-4659-8233-bca0936b3007.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 226ddc6e-9c6c-4d34-b972-7da41c4b1226
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ff30f06-16c9-49d6-ac17-b57e9bc9fa09
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ccc045c-7461-40c5-b804-7b45de88d9d7
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 6a847249-d1e3-438c-8f1f-dbb8c0b741b6
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e113163-8678-4c51-b541-096cc88af175
+		summarizeBy: sum
+		sourceColumn: WeekOfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 522b82a5-905a-4566-99d5-388335adba1d
+		summarizeBy: sum
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: b90c3517-a4cf-4fd5-8740-ddd12752d6c4
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3e08d1e9-3eb7-4fa6-a5ab-2f551a06b603
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHoliday_PL
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 31023978-a760-4c81-8bcc-b0c5c716aaf7
+		summarizeBy: none
+		sourceColumn: IsHoliday_PL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c4108d5-d530-4786-be87-9e71908e50ae
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e7cbb3af-2d59-4579-b0ed-720f2819b3e1
+		summarizeBy: sum
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: e7625ad3-7fee-43ec-8a3c-7238b0ef6a85
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ods DimDate' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    ods_DimDate = Źródło{[Schema="ods",Item="DimDate"]}[Data]
+				in
+				    ods_DimDate
+

@@ -1,0 +1,47 @@
+table DimPromotion
+	lineageTag: 95d9661f-9f55-4759-8eef-8a851118e6f5
+
+	column PromotionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f2c9e966-b591-48c1-ade6-bc611afe48f3
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		lineageTag: 2c7bec6c-68f5-4724-97be-ff68370d217e
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionType
+		dataType: string
+		lineageTag: 4dd91b8a-bfec-4541-959a-f198f8922f71
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPct
+		dataType: double
+		lineageTag: 91404a43-3447-4976-84ec-904d3e9a893a
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimPromotion = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    dbo_DimPromotion = Źródło{[Schema="dbo",Item="DimPromotion"]}[Data]
+				in
+				    dbo_DimPromotion
+

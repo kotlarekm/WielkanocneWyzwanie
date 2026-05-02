@@ -1,0 +1,87 @@
+relationship 15b085a6-38fe-457d-b0d0-a79c8b8d2e37
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'sys database_firewall_rules'.create_date
+	toColumn: LocalDateTable_ff5b2279-2566-48b5-b601-751a34c2f080.Date
+
+relationship c1662d22-7821-4abb-9a8f-0982b13cc33b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'sys database_firewall_rules'.modify_date
+	toColumn: LocalDateTable_223c7c2a-e229-48c9-b156-acc930d50fa1.Date
+
+relationship 9e6c1de9-b5ac-46b4-9d9f-751b9170270f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'edw DimDate_Raw'.FullDate
+	toColumn: LocalDateTable_46efd303-fa1e-4522-906a-d2455ac0bbc0.Date
+
+relationship 4785eb91-22dc-4aa3-bfb2-0fff11831cfe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ods DimDate'.FullDate
+	toColumn: LocalDateTable_761fa6d7-c496-4659-8233-bca0936b3007.Date
+
+relationship 2a0de9a7-0768-4251-9fb8-4164debd9d47
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ods Orders'.OrderCreatedAt
+	toColumn: LocalDateTable_080e69a6-3283-46bb-926c-c0928a27c412.Date
+
+relationship a8c1c0c2-425c-4eac-a0cb-100908963b65
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'ods ShipmentDelays'.ReportedAt
+	toColumn: LocalDateTable_2ed8ad2a-3a77-4880-b06a-660185a88eb8.Date
+
+relationship ab71a416-affd-40cf-a717-c8bdde904b17
+	fromColumn: FactOrders.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 20aec945-29d5-4121-932d-93c941be7a6a
+	fromColumn: FactOrders.OrderDateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 6056a883-48e3-440a-b43c-d24f71904d31
+	fromColumn: FactOrders.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7d45f5f5-4e89-4ae4-8eed-370a0ea62696
+	fromColumn: FactPromotions.EndDateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 50c2e24b-d825-4ee6-9c36-225f02a4683b
+	isActive: false
+	fromColumn: FactPromotions.StartDateKey
+	toColumn: DimDate.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 806b6499-8625-47b8-97b0-75adfd18f66b
+	fromColumn: FactPromotions.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 84e38001-8802-4a6e-99ee-06880d980c44
+	fromColumn: FactPromotions.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 076362a0-ef0e-442f-adac-d8da708062e3
+	fromColumn: 'ods ShipmentDelays'.NewDeadlineDateKey
+	toColumn: 'ods DimDate'.DateKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship aad16858-bad5-429e-94f9-50d872fd13ea
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'ods ShipmentDelays'.OrderID
+	toColumn: 'ods Orders'.OrderID
+
+	annotation PBI_IsFromSource = FS
+

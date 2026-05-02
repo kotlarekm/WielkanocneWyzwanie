@@ -1,0 +1,73 @@
+table 'sys database_firewall_rules'
+	lineageTag: 91e01089-ead5-4655-ba8f-2cf601808a58
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: f73cf535-d2d7-4b8e-acf2-a903e0502570
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 79488b90-9011-45ed-95d9-2ad001b7ca7f
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_ip_address
+		dataType: string
+		lineageTag: ac213e17-bc46-4345-9f3f-f1a0b6b03d55
+		summarizeBy: none
+		sourceColumn: start_ip_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_ip_address
+		dataType: string
+		lineageTag: 144b045b-9aad-424f-988f-7135c6633a5f
+		summarizeBy: none
+		sourceColumn: end_ip_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column create_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5a30ad36-4217-4d6a-b9b7-10784b42a1f4
+		summarizeBy: none
+		sourceColumn: create_date
+
+		variation Odmiana
+			isDefault
+			relationship: 15b085a6-38fe-457d-b0d0-a79c8b8d2e37
+			defaultHierarchy: LocalDateTable_ff5b2279-2566-48b5-b601-751a34c2f080.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column modify_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6da09727-6a88-430f-ab22-fe2102bc489d
+		summarizeBy: none
+		sourceColumn: modify_date
+
+		variation Odmiana
+			isDefault
+			relationship: c1662d22-7821-4abb-9a8f-0982b13cc33b
+			defaultHierarchy: LocalDateTable_223c7c2a-e229-48c9-b156-acc930d50fa1.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'sys database_firewall_rules' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    sys_database_firewall_rules = Źródło{[Schema="sys",Item="database_firewall_rules"]}[Data]
+				in
+				    sys_database_firewall_rules
+

@@ -1,0 +1,154 @@
+table FactOrders
+	lineageTag: 39ddd5e0-1018-47aa-a14f-c5e0db2c8857
+
+	measure 'Total Revenue' = SUM(FactOrders[Revenue])
+		lineageTag: 3c5e85e4-1b88-4357-84f5-9cec3c1fa301
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Revenue' = TOTALYTD([Total Revenue], DimDate[FullDate])
+		lineageTag: 95a1cefa-7387-4ccb-82f6-4ca282e32d4a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MTD Revenue' = TOTALMTD([Total Revenue], DimDate[FullDate])
+		lineageTag: d38f073e-19e7-461f-9c55-a76663b5a532
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue PY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[FullDate]))
+		lineageTag: a8e45591-5bc1-47d2-96a3-508f5c4eb781
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY %' = ```
+			
+			IF (
+			    [Revenue PY] <> 0,
+			    ( 100 * ( [Total Revenue] - [Revenue PY] ) / [Revenue PY] ),
+			    BLANK ()
+			)
+			
+			```
+		lineageTag: c886e9af-fba0-4222-92eb-a8f3151e1a66
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure TargetRevenue = 0.95 * [Revenue PY]
+		lineageTag: e25b3e42-33a7-4e90-98dd-8350ace7373c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Target_MTD = ```
+			
+			VAR TodayDate = TODAY()
+			VAR CurrentMonth = MONTH(TodayDate)
+			VAR CurrentYear  = YEAR(TodayDate)
+			
+			VAR SelectedMonth = MONTH(MAX(DimDate[FullDate]))
+			VAR SelectedYear  = YEAR(MAX(DimDate[FullDate]))
+			
+			VAR DaysInMonth =
+			    DAY(EOMONTH(MAX(DimDate[FullDate]), 0))
+			
+			VAR DaysMTD =
+			    DAY(TodayDate)
+			
+			RETURN
+			IF(
+			    SelectedMonth = CurrentMonth
+			        && SelectedYear = CurrentYear,
+			    -- jeśli bieżący miesiąc → target MTD
+			    [TargetRevenue] * DaysMTD / DaysInMonth,
+			    -- jeśli poprzednie miesiące → pełny target
+			    [TargetRevenue]
+			)
+			
+			```
+		lineageTag: 2eec09e3-1d36-41e7-ba07-7ac4ecb4c025
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fe00cd7-4237-4981-a2b1-e667f9de6366
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 969a5cda-b2b5-401f-a748-3522b94ef31e
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cc0d521c-a89c-4ef3-8755-cb006bd1e419
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c1b2803-f9ce-4a79-bf33-db13b19db5cf
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 2813cef5-dc65-4172-90d2-1443ec047a65
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 40dd42f5-9d2b-4f6e-97ef-31d156258ad3
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: 852029d5-b820-4034-9480-59bdf9d25368
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsReturned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: db5735ed-801f-430b-b83c-79e4a3862b82
+		summarizeBy: none
+		sourceColumn: IsReturned
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactOrders = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    dbo_FactOrders = Źródło{[Schema="dbo",Item="FactOrders"]}[Data]
+				in
+				    dbo_FactOrders
+

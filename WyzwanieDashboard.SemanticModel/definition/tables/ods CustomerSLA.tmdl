@@ -1,0 +1,38 @@
+table 'ods CustomerSLA'
+	lineageTag: 8567672c-09a8-487b-af9d-fc4d8c90ca70
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f6f8ecb7-682b-4037-bcbe-5249bc633060
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxShipDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 60923343-68f0-4b85-8710-da3d41c420c0
+		summarizeBy: sum
+		sourceColumn: MaxShipDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_Label
+		dataType: string
+		lineageTag: 214613d8-6f30-44bd-b761-2c928dbfe3fd
+		summarizeBy: none
+		sourceColumn: SLA_Label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ods CustomerSLA' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    ods_CustomerSLA = Źródło{[Schema="ods",Item="CustomerSLA"]}[Data]
+				in
+				    ods_CustomerSLA
+

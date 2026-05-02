@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "WyzwanieDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "42420435-ae87-4d20-8417-71c6cb1a90b0"
+  }
+}

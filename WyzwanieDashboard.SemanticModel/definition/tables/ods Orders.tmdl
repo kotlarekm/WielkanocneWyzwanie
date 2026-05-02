@@ -1,0 +1,118 @@
+table 'ods Orders'
+	lineageTag: f442838b-af06-44a2-9ad7-c198fd73b152
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 680e05ad-d119-4560-8044-4b6f1a31a938
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 829106d9-66a2-4461-afb3-c9794fcdebad
+		summarizeBy: count
+		sourceColumn: OrderDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 312d77b2-f9b3-491c-8173-9a8bfbb3ae5e
+		summarizeBy: count
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bbf76cc-6077-4199-939f-2cee86959fa6
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: d93c38d6-8596-4e65-8f28-6f591f499002
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue
+		dataType: double
+		lineageTag: 735868e6-feed-4895-84bf-e76eebddf13c
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: aebc95fc-eaba-4e29-a483-761b326e1723
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsReturned
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ad6b9d8c-0a72-4ba5-b13d-c6ae735a16e6
+		summarizeBy: none
+		sourceColumn: IsReturned
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCreatedAt
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7efbc302-46a1-432d-aa1e-188f14b885b6
+		summarizeBy: none
+		sourceColumn: OrderCreatedAt
+
+		variation Odmiana
+			isDefault
+			relationship: 2a0de9a7-0768-4251-9fb8-4164debd9d47
+			defaultHierarchy: LocalDateTable_080e69a6-3283-46bb-926c-c0928a27c412.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualShipDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 36dd7da4-2236-4991-aeea-e9840afa0989
+		summarizeBy: count
+		sourceColumn: ActualShipDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsExpress
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 15f171fe-6c36-40b4-b8d0-287f01ac7117
+		summarizeBy: none
+		sourceColumn: IsExpress
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ods Orders' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    ods_Orders = Źródło{[Schema="ods",Item="Orders"]}[Data]
+				in
+				    ods_Orders
+

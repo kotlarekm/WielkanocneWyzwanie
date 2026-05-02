@@ -1,0 +1,37 @@
+table 'edw DimDate_Raw'
+	lineageTag: 22287cb2-4c5c-4bf0-acfc-3addc8ce8a1d
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 968f5b14-c49c-44f8-9cd5-8fe6a1fda7c7
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dfd64f65-85c8-4253-892d-087533c7588b
+		summarizeBy: none
+		sourceColumn: FullDate
+
+		variation Odmiana
+			isDefault
+			relationship: 9e6c1de9-b5ac-46b4-9d9f-751b9170270f
+			defaultHierarchy: LocalDateTable_46efd303-fa1e-4522-906a-d2455ac0bbc0.'Hierarchia dat'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'edw DimDate_Raw' = m
+		mode: import
+		source =
+				let
+				    Źródło = Sql.Database("easterfactory-sql.database.windows.net", "EasterFactoryDb"),
+				    edw_DimDate_Raw = Źródło{[Schema="edw",Item="DimDate_Raw"]}[Data]
+				in
+				    edw_DimDate_Raw
+

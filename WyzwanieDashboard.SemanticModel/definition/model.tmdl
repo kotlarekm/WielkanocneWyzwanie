@@ -1,0 +1,38 @@
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["sys database_firewall_rules","DimCustomer","DimDate","DimProduct","DimPromotion","FactOrders","edw DimDate_Raw","FactPromotions","ods CustomerSLA","ods DimCustomer","ods DimDate","ods DimProduct","ods Orders","ods ShipmentDelays"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'sys database_firewall_rules'
+ref table DateTableTemplate_42e5b9b1-bd17-4ba0-9533-defa72b03efb
+ref table LocalDateTable_ff5b2279-2566-48b5-b601-751a34c2f080
+ref table LocalDateTable_223c7c2a-e229-48c9-b156-acc930d50fa1
+ref table DimCustomer
+ref table DimDate
+ref table DimProduct
+ref table DimPromotion
+ref table FactOrders
+ref table 'edw DimDate_Raw'
+ref table LocalDateTable_46efd303-fa1e-4522-906a-d2455ac0bbc0
+ref table FactPromotions
+ref table 'ods CustomerSLA'
+ref table 'ods DimCustomer'
+ref table 'ods DimDate'
+ref table LocalDateTable_761fa6d7-c496-4659-8233-bca0936b3007
+ref table 'ods DimProduct'
+ref table 'ods Orders'
+ref table LocalDateTable_080e69a6-3283-46bb-926c-c0928a27c412
+ref table 'ods ShipmentDelays'
+ref table LocalDateTable_2ed8ad2a-3a77-4880-b06a-660185a88eb8
+
+ref cultureInfo pl-PL
+
